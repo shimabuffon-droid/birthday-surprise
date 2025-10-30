@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مفاجأة - عامك سعيد يا بهجة الروح</title>
+  <style>
+    :root{
+      --purple-light:#d6b8f0;
+      --purple-dark:#6b2490;
+      --bg:#f8f5fb;
+      --card:#ffffff;
+      --text:#2a1430;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Helvetica Neue", Arial, "Noto Naskh Arabic", sans-serif;
+      background: linear-gradient(180deg,var(--bg), #ffffff 60%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .stage{
+      width:100%;
+      max-width:780px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), var(--card));
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(106,84,147,0.12);
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    header{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+    .badge{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#ffd6e8,#9b59b6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(107,36,144,0.12)}
+    h1{margin:0;font-size:20px}
+    .sub{font-size:13px;color:rgba(42,20,48,0.7)}
+    .poem{margin-top:12px;padding:18px;border-radius:12px;line-height:1.9;font-size:18px;white-space:pre-line;text-align:right;color:var(--text)}
+    .controls{display:flex;gap:10px;margin-top:18px;align-items:center}
+    .btn{background:var(--purple-dark);color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(107,36,144,0.18)}
+    .btn.secondary{background:transparent;color:var(--purple-dark);border:1px solid rgba(107,36,144,0.12);box-shadow:none}
+    .hearts{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;width:36px;height:36px;transform:translate(-50%,-50%) scale(0.8);opacity:0;will-change:transform,opacity;border-radius:8px;filter:drop-shadow(0 6px 10px rgba(155,89,182,0.12))}
+    footer{margin-top:18px;color:rgba(42,20,48,0.55);font-size:13px;text-align:center}
+    @media (max-width:520px){.poem{font-size:16px}.badge{width:58px;height:58px}}
+  </style>
+</head>
+<body>
+  <div class="stage" role="main" aria-live="polite">
+    <div class="hearts" id="hearts"></div>
+    <header>
+      <div class="badge">💜</div>
+      <div>
+        <h1 id="surpriseTitle">happy birthday my hero</h1>
+      </div>
+    </header>
+
+    <section class="poem" id="poemText">
+عامك سعيد يا بهجة الروح 
+يا من اكتمل بك العمر وازداد به معنى الحياة
+ثلاثون عامًا من ضياء نورك 
+وخمسٌ منها كنتُ فيها ظلَّك وطمأنينتَك
+كعقدٍ من حُب قد نُسِج بين أفئدتنا 
+ما انقطع وعدهُ ولا ذبل فيه الشوق 
+مضت الأيامُ بنا، تضحكنا حينًا وتختبرُنا حينًا
+لكنها ما فرّقت بين قلبٍ أحبَّ، وقلبٍ وُلدَ ليُحبك
+يا عمرًا ما تمنيت بعدهُ عمرًا
+ويا حلمًا صادقًا ما استيقظت منهُ يومًا
+في كل عامٍ تكبرُ روحك فيه
+وأزدادُ أنا يقينًا بأنك نصيبي الجميل
+ورفيق عُمري وسعادتي التي لم تخذلني يومًا
+وحكايتي التي أقسمُ أنني ما مللتُ منها ولا اكتفيت
+فكن كما أنت، بهجة الروح
+وعمرًا جميلاً لا يشيخ في قلبي 🧡
+    </section>
+
+    <div class="controls" aria-hidden="false">
+      <button class="btn" id="playBtn">شغّل المفاجأة 🎵</button>
+      <button class="btn secondary" id="stopBtn">أوقف</button>
+    </div>
+
+    <footer>made with so much love</footer>
+  </div>
+
+  <script>
+  const context = new (window.AudioContext || window.webkitAudioContext)();
+
+  const notes = {
+    'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
+    'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,'G4':392.00,'G5':783.99
+  };
+
+  const melody = [
+    ['G4', 400], ['G4', 200], ['A4', 600], ['G4', 600], ['C5', 600], ['B4', 1200],
+    ['G4', 400], ['G4', 200], ['A4', 600], ['G4', 600], ['D5', 600], ['C5', 1200],
+    ['G4', 400], ['G4', 200], ['G5', 600], ['E5', 600], ['C5', 600], ['B4', 600], ['A4', 1200],
+    ['F5', 400], ['F5', 200], ['E5', 600], ['C5', 600], ['D5', 600], ['C5', 1200]
+  ];
+
+  function spawnHeart(){
+    const container = document.getElementById('hearts');
+    const h = document.createElement('div');
+    h.className = 'heart';
+    const size = 22 + Math.random()*40;
+    h.style.width = h.style.height = size + 'px';
+    h.style.left = (8 + Math.random()*84) + '%';
+    h.style.top = '-6%';
+    h.style.opacity = 0;
+    const r = Math.floor(180 + Math.random()*55);
+    const g = Math.floor(70 + Math.random()*60);
+    const b = Math.floor(120 + Math.random()*80);
+    h.style.background = `radial-gradient(circle at 30% 30%, rgba(${r},${g},${b},0.98), rgba(${r-40},${g-30},${b-20},0.9))`;
+    container.appendChild(h);
+
+    const duration = 4200 + Math.random()*3600;
+    const start = performance.now();
+    function animate(t){
+      const p = (t - start)/duration;
+      if(p >= 1){ container.removeChild(h); return; }
+      h.style.top = (p*115 - 8) + '%';
+      const sway = Math.sin(p * Math.PI * 2 * (1 + Math.random()*2)) * 10;
+      h.style.transform = `translateX(${sway}px) scale(${1 + 0.25*Math.sin(p*Math.PI)})`;
+      h.style.opacity = String(Math.min(1, p*2));
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  }
+
+  let heartsTimer = null;
+  function startHearts(){ if(heartsTimer) return; heartsTimer = setInterval(spawnHeart, 380); }
+  function stopHearts(){ if(heartsTimer){ clearInterval(heartsTimer); heartsTimer = null; } const c=document.getElementById('hearts'); while(c.firstChild) c.removeChild(c.firstChild); }
+
+  function playMelody(){
+    if(context.state === 'suspended') context.resume();
+    let t = context.currentTime + 0.2;
+    const gain = context.createGain();
+    gain.connect(context.destination);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.12, t+0.05);
+
+    melody.forEach(pair => {
+      const [note, dur] = pair;
+      const freq = notes[note] || 440;
+      const o = context.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      const g = context.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(1.0, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur/1000 - 0.02);
+      o.connect(g).connect(gain);
+      o.start(t);
+      o.stop(t + dur/1000);
+      t += dur/1000;
+    });
+
+    gain.gain.linearRampToValueAtTime(0.0001, t + 0.1);
+  }
+
+  const playBtn = document.getElementById('playBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  let running = false;
+
+  playBtn.addEventListener('click', ()=>{
+    if(running) return;
+    running = true;
+    startHearts();
+    playMelody();
+    playBtn.textContent = 'شغّال 🎵';
+    const poem = document.getElementById('poemText');
+    poem.animate([{transform:'scale(1)'},{transform:'scale(1.01)'},{transform:'scale(1)'}],{duration:1600,iterations:3});
+  });
+
+  stopBtn.addEventListener('click', ()=>{ running=false; stopHearts(); playBtn.textContent='شغّل المفاجأة 🎵'; });
+</script>
+</body>
+</html>
